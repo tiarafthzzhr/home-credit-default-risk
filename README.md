@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/organisers.png" alt="Matsuo-Iwasawa Lab, The University of Tokyo" width="70%">
+</p>
+
 # Home Credit Default Risk
 
 **Predicting which loan applicants are likely to struggle with repayment, using a validated ensemble of seven machine-learning models.**
