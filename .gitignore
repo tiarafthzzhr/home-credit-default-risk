@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+
+# Deployment and secrets
+.vercel/
+.env
+.env.*
+*.log
+
+# Competition data (large; obtain from the organiser)
+data/*.csv
+*.csv
+!docs/**/*.csv
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

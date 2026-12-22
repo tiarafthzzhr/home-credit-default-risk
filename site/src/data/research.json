@@ -1,0 +1,530 @@
+{
+  "headline": {
+    "honestAuc": 0.77198,
+    "inSampleAuc": 0.77209,
+    "foldAuc": [
+      0.76876,
+      0.7729,
+      0.77642,
+      0.7695,
+      0.77232
+    ],
+    "stage2Gain": 0.00175,
+    "stage2Wins": "10/10",
+    "trainRows": 171202,
+    "testRows": 61500,
+    "rawColumns": 32,
+    "modelFeatures": 122,
+    "models": 7,
+    "runtimeMinutes": 503.8,
+    "tutorialFeatures": 5
+  },
+  "foldValidationSizes": [
+    34241,
+    34241,
+    34240,
+    34240,
+    34240
+  ],
+  "featureCount": {
+    "raw": 32,
+    "derived": 61,
+    "segmentAndRepeat": 17,
+    "labelledRepeatPerFold": 12
+  },
+  "runtime": [
+    {
+      "stage": "Data + features",
+      "start": 0,
+      "end": 0.7,
+      "group": "prep"
+    },
+    {
+      "stage": "CatBoost",
+      "start": 0.7,
+      "end": 72.4,
+      "group": "gbdt"
+    },
+    {
+      "stage": "CatBoost-cat",
+      "start": 72.4,
+      "end": 153.3,
+      "group": "gbdt"
+    },
+    {
+      "stage": "CatBoost-ctr3",
+      "start": 153.3,
+      "end": 230.2,
+      "group": "gbdt"
+    },
+    {
+      "stage": "LightGBM deep",
+      "start": 230.2,
+      "end": 242.8,
+      "group": "gbdt"
+    },
+    {
+      "stage": "LGB modified Huber",
+      "start": 242.8,
+      "end": 253.3,
+      "group": "gbdt"
+    },
+    {
+      "stage": "MLP + embeddings",
+      "start": 253.3,
+      "end": 293.3,
+      "group": "neural"
+    },
+    {
+      "stage": "TabM-mini (GPU)",
+      "start": 293.3,
+      "end": 427.6,
+      "group": "neural"
+    },
+    {
+      "stage": "Full-data refit",
+      "start": 427.6,
+      "end": 488.9,
+      "group": "refit"
+    },
+    {
+      "stage": "Ensemble + identity keys",
+      "start": 488.9,
+      "end": 502.8,
+      "group": "blend"
+    },
+    {
+      "stage": "Second stage + submission",
+      "start": 502.8,
+      "end": 503.8,
+      "group": "blend"
+    }
+  ],
+  "models": [
+    {
+      "id": "lgb_deep",
+      "name": "LightGBM deep",
+      "family": "GBDT",
+      "oofAuc": 0.77095,
+      "weight": 0.38333,
+      "fullTrees": 667,
+      "splitOof": [
+        0.76875,
+        0.76897,
+        0.76807,
+        0.76895,
+        0.76905,
+        0.76873,
+        0.76848
+      ]
+    },
+    {
+      "id": "cb_cat",
+      "name": "CatBoost-cat",
+      "family": "GBDT",
+      "oofAuc": 0.77052,
+      "weight": 0.15,
+      "fullTrees": 1524,
+      "splitOof": [
+        0.76796,
+        0.76858,
+        0.76769,
+        0.76874,
+        0.76892,
+        0.76841,
+        0.76814
+      ]
+    },
+    {
+      "id": "cb_c3",
+      "name": "CatBoost-ctr3",
+      "family": "GBDT",
+      "oofAuc": 0.77033,
+      "weight": 0,
+      "fullTrees": 1442,
+      "splitOof": [
+        0.76806,
+        0.76831,
+        0.76752,
+        0.76881,
+        0.76859,
+        0.76802,
+        0.76826
+      ]
+    },
+    {
+      "id": "cb",
+      "name": "CatBoost",
+      "family": "GBDT",
+      "oofAuc": 0.76985,
+      "weight": 0.21667,
+      "fullTrees": 1472,
+      "splitOof": [
+        0.76762,
+        0.76814,
+        0.76686,
+        0.76813,
+        0.76743,
+        0.7681,
+        0.76792
+      ]
+    },
+    {
+      "id": "lgb_mhuber",
+      "name": "LGB modified Huber",
+      "family": "GBDT",
+      "oofAuc": 0.76947,
+      "weight": 0.03333,
+      "fullTrees": 313,
+      "splitOof": [
+        0.76672,
+        0.76633,
+        0.76547,
+        0.76668,
+        0.76682,
+        0.76564,
+        0.76652
+      ]
+    },
+    {
+      "id": "tabm",
+      "name": "TabM-mini",
+      "family": "Neural",
+      "oofAuc": 0.76852,
+      "weight": 0.15,
+      "fullTrees": null,
+      "splitOof": [
+        0.7672,
+        0.76655,
+        0.76662,
+        0.76715,
+        0.76724,
+        0.76641
+      ]
+    },
+    {
+      "id": "nn_emb",
+      "name": "MLP + embeddings",
+      "family": "Neural",
+      "oofAuc": 0.76636,
+      "weight": 0.06667,
+      "fullTrees": null,
+      "splitOof": [
+        0.76583,
+        0.76502,
+        0.76513,
+        0.76465
+      ]
+    }
+  ],
+  "correlation": {
+    "order": [
+      "lgb_deep",
+      "cb",
+      "cb_cat",
+      "cb_c3",
+      "nn_emb",
+      "tabm",
+      "lgb_mhuber"
+    ],
+    "matrix": [
+      [
+        1,
+        0.971,
+        0.977,
+        0.977,
+        0.966,
+        0.973,
+        0.985
+      ],
+      [
+        0.971,
+        1,
+        0.994,
+        0.994,
+        0.956,
+        0.96,
+        0.967
+      ],
+      [
+        0.977,
+        0.994,
+        1,
+        0.999,
+        0.963,
+        0.965,
+        0.974
+      ],
+      [
+        0.977,
+        0.994,
+        0.999,
+        1,
+        0.963,
+        0.964,
+        0.974
+      ],
+      [
+        0.966,
+        0.956,
+        0.963,
+        0.963,
+        1,
+        0.948,
+        0.959
+      ],
+      [
+        0.973,
+        0.96,
+        0.965,
+        0.964,
+        0.948,
+        1,
+        0.962
+      ],
+      [
+        0.985,
+        0.967,
+        0.974,
+        0.974,
+        0.959,
+        0.962,
+        1
+      ]
+    ]
+  },
+  "schemes": [
+    {
+      "id": "HC",
+      "name": "Hill-climbing",
+      "honestAuc": 0.77198,
+      "diffVsHc": 0,
+      "foldsWonVsHc": null,
+      "perFold": [
+        0.76876,
+        0.7729,
+        0.77642,
+        0.7695,
+        0.77232
+      ],
+      "selected": true
+    },
+    {
+      "id": "UNI",
+      "name": "Uniform",
+      "honestAuc": 0.77183,
+      "diffVsHc": -0.00015,
+      "foldsWonVsHc": "1/5",
+      "perFold": [
+        0.76899,
+        0.77263,
+        0.77604,
+        0.76945,
+        0.77204
+      ],
+      "selected": false
+    },
+    {
+      "id": "SHR",
+      "name": "50/50 shrink",
+      "honestAuc": 0.77196,
+      "diffVsHc": -0.00001,
+      "foldsWonVsHc": "2/5",
+      "perFold": [
+        0.76896,
+        0.77282,
+        0.77628,
+        0.76953,
+        0.77223
+      ],
+      "selected": false
+    },
+    {
+      "id": "BAG",
+      "name": "Bagged hill-climbing",
+      "honestAuc": 0.772,
+      "diffVsHc": 0.00002,
+      "foldsWonVsHc": "4/5",
+      "perFold": [
+        0.76884,
+        0.77287,
+        0.77643,
+        0.76951,
+        0.77235
+      ],
+      "selected": false
+    }
+  ],
+  "schemeThreshold": 0.0001,
+  "uniformNeuralShare": 0.06,
+  "ablation": [
+    {
+      "removed": "lgb_deep",
+      "auc": 0.77173
+    },
+    {
+      "removed": "tabm",
+      "auc": 0.77187
+    },
+    {
+      "removed": "nn_emb",
+      "auc": 0.77195
+    },
+    {
+      "removed": "cb_cat",
+      "auc": 0.77197
+    },
+    {
+      "removed": "cb_c3",
+      "auc": 0.77198
+    },
+    {
+      "removed": "cb",
+      "auc": 0.77199
+    },
+    {
+      "removed": "lgb_mhuber",
+      "auc": 0.77199
+    }
+  ],
+  "tiers": [
+    {
+      "tier": "T1",
+      "key": "Exact duplicate (birth, registration, ID dates, gender)",
+      "rows": 708,
+      "random": 0,
+      "enrichment": 708,
+      "precisionProxy": 1,
+      "kind": "base",
+      "used": true
+    },
+    {
+      "tier": "T2",
+      "key": "Date differences + gender",
+      "rows": 9650,
+      "random": 2043,
+      "enrichment": 4.7,
+      "precisionProxy": 0.788,
+      "kind": "base",
+      "used": true
+    },
+    {
+      "tier": "T3",
+      "key": "T2 + region population",
+      "rows": 6270,
+      "random": 44,
+      "enrichment": 142.5,
+      "precisionProxy": 0.993,
+      "kind": "base",
+      "used": true
+    },
+    {
+      "tier": "T4",
+      "key": "Date differences, no gender",
+      "rows": 11942,
+      "random": 3574,
+      "enrichment": 3.3,
+      "precisionProxy": 0.701,
+      "kind": "loose",
+      "used": false
+    },
+    {
+      "tier": "T5",
+      "key": "Registration difference + gender + region, no ID difference",
+      "rows": 47764,
+      "random": 41843,
+      "enrichment": 1.1,
+      "precisionProxy": 0.124,
+      "kind": "loose",
+      "used": false
+    }
+  ],
+  "stage2": {
+    "screening": {
+      "protocol": "3 fold splits × 5 folds = 15 folds, gain over the base ensemble score",
+      "rows": [
+        {
+          "variant": "L",
+          "label": "L · label-free pair features",
+          "delta": 0.0011,
+          "wins": "15/15"
+        },
+        {
+          "variant": "LL",
+          "label": "LL · L + labelled features",
+          "delta": 0.00163,
+          "wins": "15/15"
+        },
+        {
+          "variant": "LLS",
+          "label": "LLS · LL + loan structure",
+          "delta": 0.00106,
+          "wins": "15/15"
+        }
+      ],
+      "increments": [
+        {
+          "label": "LL vs L (label increment)",
+          "delta": 0.00053,
+          "wins": "14/15"
+        },
+        {
+          "label": "LLS vs LL (structure increment)",
+          "delta": -0.00057,
+          "wins": "0/15"
+        },
+        {
+          "label": "Placebo: LL with shuffled labels vs L",
+          "delta": -0.00004,
+          "wins": "7/15"
+        }
+      ]
+    },
+    "holdout": {
+      "protocol": "2 fold splits never used for selection × 5 folds = 10 folds",
+      "rows": [
+        {
+          "label": "LL vs base ensemble",
+          "delta": 0.00175,
+          "wins": "10/10"
+        },
+        {
+          "label": "LLS vs LL",
+          "delta": -0.00059,
+          "wins": "0/10"
+        }
+      ]
+    },
+    "adopted": "LL",
+    "rankCorrelationWithBase": 0.99195,
+    "model": "LightGBM, depth 2, 120 trees, ensemble logit as init_score"
+  },
+  "segments": {
+    "coarsePeaks": 25,
+    "finePeaks": 48,
+    "bandwidth": 0.02,
+    "prominence": 0.03
+  },
+  "extImputation": [
+    {
+      "column": "EXT_SOURCE_1",
+      "r2": 0.482,
+      "observed": 0.3
+    },
+    {
+      "column": "EXT_SOURCE_3",
+      "r2": 0.133,
+      "observed": 0.68
+    }
+  ],
+  "repeatPartners": {
+    "RAW": 0.0024,
+    "K2": 0.0319,
+    "K3": 0.0168,
+    "T3": 0.0203
+  },
+  "leakageTests": {
+    "pairRows": 2996,
+    "labelRows": 29798
+  }
+}

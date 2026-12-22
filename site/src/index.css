@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Light is the base; .dark redefines tokens only. */
+:root {
+  --background: #f7f9fc;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --foreground: #0f172a;
+  --muted-foreground: #5b6b82;
+  --border: #dbe2ec;
+  --border-strong: #c3cddb;
+  --accent: #0f766e;          /* research teal */
+  --accent-soft: #e2f3f1;
+  --indigo: #4f46e5;          /* secondary */
+  --indigo-soft: #ebeafd;
+  --risk: #be123c;            /* risk rose */
+  --risk-soft: #fde8ee;
+  --amber: #b45309;
+  --chart-1: var(--accent);
+  --chart-2: var(--indigo);
+  --chart-3: var(--risk);
+  --chart-4: var(--amber);
+  --chart-5: #64748b;
+  --grid: #e3e8f0;
+  --ring: #4f46e5;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #080d16;
+  --surface: #0f1622;
+  --surface-2: #172033;
+  --foreground: #eef2f7;
+  --muted-foreground: #94a3b8;
+  --border: #1f2a3c;
+  --border-strong: #2c3a52;
+  --accent: #5eead4;
+  --accent-soft: #0f2a2a;
+  --indigo: #a5b4fc;
+  --indigo-soft: #1b1f3d;
+  --risk: #fb7185;
+  --risk-soft: #2d1520;
+  --amber: #fbbf24;
+  --chart-5: #94a3b8;
+  --grid: #1a2433;
+  --ring: #a5b4fc;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-indigo: var(--indigo);
+  --color-indigo-soft: var(--indigo-soft);
+  --color-risk: var(--risk);
+  --color-risk-soft: var(--risk-soft);
+  --color-amber: var(--amber);
+  --color-ring: var(--ring);
+  --font-sans: "Geist Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -0.015em; }
+  p { text-wrap: pretty; }
+  ::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+  /* Single-column grids must never grow past their container because of wide content (charts,
+     tables). grid-cols-* utilities live in a later layer and override this where set. */
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  body { overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 12px;
+    padding: 2px 9px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--muted-foreground); background: var(--surface);
+  }
+  .code {
+    font-family: var(--font-mono); font-size: 0.86em;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 0 5px; border-radius: 5px; overflow-wrap: anywhere;
+  }
+  .link { color: var(--indigo); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .link:hover { text-decoration-thickness: 2px; }
+  .table-research { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table-research th {
+    text-align: left; font-weight: 500; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted-foreground); padding: 10px 12px; border-bottom: 1px solid var(--border-strong); white-space: nowrap;
+  }
+  .table-research td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .table-research td.num, .table-research th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .table-research tbody tr:hover td { background: color-mix(in oklab, var(--surface-2) 60%, transparent); }
+}
+
+/* Recharts v3 sets tick colours inline as #666, which is too dark on the dark theme. */
+[data-slot='chart'] .recharts-cartesian-axis-tick-value { fill: var(--muted-foreground) !important; }

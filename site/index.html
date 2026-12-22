@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Home Credit Default Risk · ML case study by Tiara Fatimah Azzahra</title>
+    <meta name="description" content="A credit default prediction study for the GCI Global 2026 in-class competition: exploratory analysis, loan-structure features, a seven-model ensemble (cross-validated ROC-AUC 0.77198) and a leakage-tested second stage." />
+    <meta name="author" content="Tiara Fatimah Azzahra" />
+    <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080D16" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://home-credit-default-risk-psi.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Home Credit Default Risk · Tiara Fatimah Azzahra" />
+    <meta property="og:title" content="Home Credit Default Risk · ML case study" />
+    <meta property="og:description" content="Seven-model ensemble, loan-structure features and leakage-tested second stage for the GCI Global 2026 in-class competition. Cross-validated ROC-AUC 0.77198." />
+    <meta property="og:url" content="https://home-credit-default-risk-psi.vercel.app/" />
+    <meta property="og:image" content="https://home-credit-default-risk-psi.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Home Credit Default Risk case study: cross-validation ROC-AUC 0.77198" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Home Credit Default Risk · ML case study" />
+    <meta name="twitter:description" content="Seven-model ensemble, loan-structure features and a leakage-tested second stage. Cross-validated ROC-AUC 0.77198." />
+    <meta name="twitter:image" content="https://home-credit-default-risk-psi.vercel.app/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Home Credit Default Risk: prediction of default risk among loan applicants",
+        "description": "A machine-learning case study for the GCI Global 2026 in-class competition, organised by Matsuo-Iwasawa Lab, The University of Tokyo.",
+        "author": { "@type": "Person", "name": "Tiara Fatimah Azzahra" },
+        "datePublished": "2026-11-22",
+        "inLanguage": "en",
+        "url": "https://home-credit-default-risk-psi.vercel.app/",
+        "image": "https://home-credit-default-risk-psi.vercel.app/og.png",
+        "keywords": "credit risk, machine learning, LightGBM, CatBoost, TabM, ensemble, ROC-AUC, feature engineering"
+      }
+    </script>
+    <script>
+      try {
+        var t = localStorage.getItem('theme');
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This interactive case study needs JavaScript. Summary: cross-validation ROC-AUC 0.77198 from a seven-model ensemble on 171,202 loan applications.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
